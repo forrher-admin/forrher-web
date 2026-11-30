@@ -1,6 +1,7 @@
 "use server";
 
 import { spaceEnquirySchema } from "@/lib/validation";
+import { sendResendEmail } from "@/lib/email/resend";
 import { createClient } from "@/lib/supabase/server";
 
 export type SpaceEnquiryState = {
@@ -40,6 +41,23 @@ export async function submitSpaceEnquiryAction(
     }
   } catch (err) {
     console.error("[spaces enquiry]", err);
+  }
+
+  const notifyTo = process.env.SPACES_NOTIFY_EMAIL?.trim();
+  if (notifyTo) {
+    await sendResendEmail({
+      to: notifyTo,
+      subject: `ForrHer Spaces enquiry from ${parsed.data.organisation}`,
+      text: [
+        "New ForrHer Spaces enquiry",
+        "",
+        `Name: ${parsed.data.name}`,
+        `Organisation: ${parsed.data.organisation}`,
+        `Email: ${parsed.data.email}`,
+        "",
+        parsed.data.message,
+      ].join("\n"),
+    });
   }
 
   return {

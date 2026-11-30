@@ -32,3 +32,13 @@ export type SavedItem = {
   href: string;
   created_at: string;
 };
+
+export type Order = {
+  id: string;
+  user_id: string;
+  product_slug: string;
+  product_title: string;
+  amount_label: string;
+  status: "checkout_started" | "paid" | "cancelled";
+  created_at: string;
+};

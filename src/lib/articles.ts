@@ -2,25 +2,50 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
 import type { Article } from "@/lib/types";
 
-export async function listPublishedArticles() {
+export async function listPublishedArticles(options?: {
+  q?: string;
+  category?: string;
+}) {
   try {
     const supabase = createPublicClient();
-    const { data, error } = await supabase
+    let query = supabase
       .from("articles")
       .select("*")
       .eq("published", true)
       .order("updated_at", { ascending: false });
+
+    const category = options?.category?.trim();
+    if (category) {
+      query = query.eq("category", category);
+    }
+
+    const { data, error } = await query;
 
     if (error) {
       console.error("listPublishedArticles", error.message);
       return [] as Article[];
     }
 
-    return (data ?? []) as Article[];
+    const articles = (data ?? []) as Article[];
+    const q = options?.q?.trim().toLowerCase();
+    if (!q) return articles;
+
+    return articles.filter((article) => {
+      const haystack =
+        `${article.title} ${article.summary} ${article.category}`.toLowerCase();
+      return haystack.includes(q);
+    });
   } catch (error) {
     console.error("listPublishedArticles", error);
     return [] as Article[];
   }
+}
+
+export async function listPublishedCategories() {
+  const articles = await listPublishedArticles();
+  return [...new Set(articles.map((article) => article.category))].sort((a, b) =>
+    a.localeCompare(b),
+  );
 }
 
 export async function getPublishedArticleBySlug(slug: string) {

@@ -42,6 +42,12 @@ export default async function AccountPage() {
         >
           Saved items
         </Link>
+        <Link
+          href="/account/orders"
+          className="forrher-press inline-flex min-h-11 items-center rounded-xl border border-border bg-surface px-4 text-base text-text hover:bg-cream"
+        >
+          Orders
+        </Link>
         {profile?.role === "admin" ? (
           <Link
             href="/admin/learn"

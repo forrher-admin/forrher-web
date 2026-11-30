@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { startCheckoutAction } from "@/app/actions/orders";
 import { PageShell } from "@/components/ui/PageShell";
 import { SoftPanel } from "@/components/ui/SoftPanel";
 import { getShopProduct, shopProducts } from "@/content/shop/products";
+import { resolveProductPaymentLink } from "@/lib/shop/payment-link";
 
 export const instant = false;
 
@@ -29,6 +31,8 @@ export default async function ShopProductPage({
   const { slug } = await params;
   const product = getShopProduct(slug);
   if (!product) notFound();
+
+  const paymentLink = resolveProductPaymentLink(slug, product.paymentLink);
 
   return (
     <div>
@@ -179,15 +183,16 @@ export default async function ShopProductPage({
             <SoftPanel className="bg-mocha text-on-primary">
               <p className="font-heading text-2xl">{product.promise}</p>
               <p className="mt-3 text-base text-cream/85">{product.priceLabel}</p>
-              {product.paymentLink ? (
-                <a
-                  href={product.paymentLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="forrher-press mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-gold px-5 text-base text-mocha"
-                >
-                  Buy with Paystack
-                </a>
+              {paymentLink ? (
+                <form action={startCheckoutAction} className="mt-5">
+                  <input type="hidden" name="product_slug" value={product.slug} />
+                  <button
+                    type="submit"
+                    className="forrher-press inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-gold px-5 text-base text-mocha sm:w-auto"
+                  >
+                    Buy with Paystack
+                  </button>
+                </form>
               ) : (
                 <button
                   type="button"
@@ -198,7 +203,9 @@ export default async function ShopProductPage({
                 </button>
               )}
               <p className="mt-3 text-sm text-cream/75">
-                Live M-Pesa and card payment links will be added with Paystack.
+                {paymentLink
+                  ? "You will continue on Paystack for M-Pesa or card. If you are signed in, we save a checkout note in your account."
+                  : "Add Paystack payment links in env to enable checkout."}
               </p>
             </SoftPanel>
 

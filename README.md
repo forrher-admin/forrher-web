@@ -9,22 +9,38 @@ Women's health education and daily-support website. Calm, practical, non-diagnos
 - Supabase (`@supabase/ssr`)
 - zod validation
 - react-markdown + rehype-sanitize (safe Learn rendering)
+- Gemini free tier (Ask ForrHer, optional)
+- Resend (Spaces enquiry email, optional)
+- Paystack payment links (optional until live URLs are set)
 
 ## Setup
 
-1. Copy `.env.example` to `.env.local` and fill in:
+1. Copy `.env.example` to `.env.local` and fill in at least:
 
 ```
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 ```
 
+Optional:
+
+```
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-2.0-flash
+PAYSTACK_LINK_PERIOD_PRIVATE_POUCH=
+PAYSTACK_LINK_PERIOD_EVERYDAY_ORGANIZER=
+RESEND_API_KEY=
+RESEND_FROM_EMAIL=
+SPACES_NOTIFY_EMAIL=
+```
+
 2. In Supabase Dashboard → **SQL** → New query, run in order:
 
 - `supabase/migrations/20260326_stage2_core.sql`
-- `supabase/migrations/20260326_spaces_enquiries.sql` (Spaces enquiry form storage)
+- `supabase/migrations/20260326_spaces_enquiries.sql`
+- `supabase/migrations/20260326_orders.sql`
 
-If the Spaces table is not run yet, the enquiry form still shows a success message and logs server-side; run the SQL when ready so submissions persist.
+If a table is not run yet, related UI still degrades gracefully (success/log or empty state).
 
 3. Supabase Auth settings (recommended for launch testing):
    - Authentication → Providers → Email enabled
@@ -49,16 +65,20 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Health check: [http://localhost:3000/api/health](http://localhost:3000/api/health) should return `{"ok":true}`.
 
-## Stage 2+ features
+## Features
 
 - **Today**: guided situation flow with personalized Learn/Tool/Shop suggestions
-- **Ask routing**: keyword match from home search `?q=` into a Today situation
-- **Tools**: JSON-driven framework with 4 launch tools (checklist, kit, workday plan, doctor questions)
-- **Shop**: Private Pouch + Everyday Organizer catalogue pages
-- **Spaces**: informational page for workplaces/hotels/schools + enquiry form
-- **Learn**: published articles from Supabase + related links
-- **Account**: email/password auth, saved items, deletion request
-- **Admin**: `/admin/learn` article editor (admin role only)
+- **Ask ForrHer**: `/ask` AI-assisted search (Gemini when `GEMINI_API_KEY` is set; keyword fallback otherwise) across Today, Learn, Tools, and Shop
+- **Tools**: JSON-driven framework with 4 launch tools
+- **Shop**: Private Pouch + Everyday Organizer; Paystack buy button when payment-link env vars are set; checkout notes in Account → Orders
+- **Spaces**: informational page + enquiry form; optional Resend notify email
+- **Learn**: searchable/filterable published articles + related links + admin editor
+- **Account**: email/password auth, saved items, orders list, deletion request
+- **Privacy**: interim privacy notice
+
+## Paystack next step
+
+Payment links open Paystack and record `checkout_started` for signed-in users. Full paid confirmation needs a Paystack webhook that updates `orders.status` to `paid` — not wired in this pass.
 
 ## Scripts
 
@@ -69,6 +89,6 @@ Health check: [http://localhost:3000/api/health](http://localhost:3000/api/healt
 
 ## Notes
 
-- Health copy in the app is placeholder until ForrHer-approved content is provided.
+- Health copy in Today/Tools is interim until ForrHer-approved content is provided.
 - Never commit `.env.local` or any secret values.
-- Keep the Supabase **service role** key server-only; it is not used in this Stage 2 client app.
+- Keep the Supabase **service role** key server-only; it is not used in the browser app.
