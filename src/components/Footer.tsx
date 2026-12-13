@@ -3,6 +3,7 @@ import { Logo } from "@/components/Logo";
 
 const footerLinks = [
   { href: "/today", label: "Today" },
+  { href: "/ask", label: "Ask" },
   { href: "/learn", label: "Learn" },
   { href: "/tools", label: "Tools" },
   { href: "/shop", label: "Shop" },

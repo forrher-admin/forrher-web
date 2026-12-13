@@ -42,6 +42,14 @@ export const saveItemSchema = z.object({
   href: z.string().trim().min(1).max(300),
 });
 
+export const shopWaitlistSchema = z.object({
+  email: z.string().trim().email("Enter a valid email address."),
+  product_slug: z
+    .string()
+    .trim()
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Choose a product to join the waitlist."),
+});
+
 export const spaceEnquirySchema = z.object({
   name: z.string().trim().min(2, "Please share your name.").max(120),
   organisation: z

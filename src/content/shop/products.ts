@@ -66,7 +66,7 @@ export const shopProducts: ShopProduct[] = [
         body: "Throw it in a bin or responsible waste system.",
       },
     ],
-    priceLabel: "Payment link coming soon",
+    priceLabel: "Coming soon",
   },
   {
     slug: "period-everyday-organizer",
@@ -126,7 +126,7 @@ export const shopProducts: ShopProduct[] = [
         swatch: "#8B6B55",
       },
     ],
-    priceLabel: "Payment link coming soon",
+    priceLabel: "Coming soon",
   },
 ];
 

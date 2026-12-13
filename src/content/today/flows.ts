@@ -10,6 +10,7 @@ export type FlowStep = {
   id: string;
   question: string;
   options: FlowOption[];
+  infoByOption?: Record<string, string>;
 };
 
 export type SuggestionKind = "learn" | "tool" | "shop" | "care";
@@ -33,20 +34,20 @@ export type TodayFlow = {
 };
 
 const learnCycle = {
-  href: "/learn/understanding-your-cycle-basics",
-  linkLabel: "Read cycle basics",
+  href: "/learn",
+  linkLabel: "Browse Learn",
   kind: "learn" as const,
 };
 
 const learnHeavy = {
-  href: "/learn/comfort-on-heavier-days",
-  linkLabel: "Comfort on heavier days",
+  href: "/learn",
+  linkLabel: "Browse Learn",
   kind: "learn" as const,
 };
 
 const learnKit = {
-  href: "/learn/packing-a-simple-period-kit",
-  linkLabel: "Period kit guide",
+  href: "/learn",
+  linkLabel: "Browse Learn",
   kind: "learn" as const,
 };
 
@@ -90,8 +91,29 @@ export const todayFlows: TodayFlow[] = [
   {
     slug: "period-started",
     label: "Period started",
-    intro: "Let’s make today a little easier, one small step at a time.",
+    intro: "Let’s start with how you feel, then offer practical next steps.",
     steps: [
+      {
+        id: "feeling",
+        question: "How do you feel right now?",
+        options: [
+          { id: "okay", label: "Mostly okay" },
+          { id: "tired", label: "Tired" },
+          { id: "crampy", label: "Crampy or uncomfortable" },
+          { id: "overwhelmed", label: "A bit overwhelmed" },
+          { id: "calm", label: "Calm enough" },
+        ],
+        infoByOption: {
+          okay: "If you feel mostly okay, a simple plan can still keep the day smoother. Notice how you feel later, too — it can change.",
+          tired:
+            "Period days can ask more of your energy. It is okay to slow the pace and keep comfort close.",
+          crampy:
+            "Discomfort is common for many people. Warmth, rest, and a lighter list can help. If pain feels unusual for you, speak with a qualified health professional.",
+          overwhelmed:
+            "You do not have to solve the whole day at once. One small, kind step is enough for now.",
+          calm: "A steady start can make the rest of the day easier to plan. Keep noticing what you need as the hours pass.",
+        },
+      },
       {
         id: "prepared",
         question: "Did you have what you needed when it started?",
@@ -121,6 +143,52 @@ export const todayFlows: TodayFlow[] = [
       },
     ],
     results: {
+      "feeling:tired": [
+        {
+          title: "Keep the day lighter if you can",
+          body: "Tiredness on a period day is a reason to protect rest, water, and a shorter list.",
+          kind: "care",
+        },
+        {
+          title: "A calm prep checklist",
+          body: "A few practical steps can make the rest of today feel more manageable.",
+          ...toolPrep,
+        },
+        {
+          title: "Build a simple kit",
+          body: "Keep products and comfort items where you can reach them.",
+          ...toolKit,
+        },
+      ],
+      "feeling:crampy": [
+        {
+          title: "Make space for comfort",
+          body: "Warmth, rest, and a slower pace are common comfort choices. This is general information, not a diagnosis.",
+          kind: "care",
+        },
+        {
+          title: "Workday plan if you need to keep going",
+          body: "Protect short breaks and keep supplies nearby.",
+          ...toolWork,
+        },
+        {
+          title: "Questions for a professional, if needed",
+          body: "If discomfort feels unusual for you, a short question list can help.",
+          ...toolDoctor,
+        },
+      ],
+      "feeling:overwhelmed": [
+        {
+          title: "One step at a time",
+          body: "Start with what you need in the next hour: products, a private moment, and a smaller task list.",
+          kind: "care",
+        },
+        {
+          title: "A short prep checklist",
+          body: "A calm list can reduce the feeling of having to remember everything.",
+          ...toolPrep,
+        },
+      ],
       "prepared:no": [
         {
           title: "Gather what you need first",

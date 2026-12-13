@@ -2,6 +2,32 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
 import type { Article } from "@/lib/types";
 
+export function isUnfinishedPlaceholderArticle(article: {
+  source_label?: string | null;
+  body_markdown?: string | null;
+  summary?: string | null;
+  title?: string | null;
+}) {
+  const haystack = [
+    article.source_label,
+    article.body_markdown,
+    article.summary,
+    article.title,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  return (
+    haystack.includes("placeholder") ||
+    haystack.includes("replace with forrher-approved content")
+  );
+}
+
+function onlyReviewedArticles(articles: Article[]) {
+  return articles.filter((article) => !isUnfinishedPlaceholderArticle(article));
+}
+
 export async function listPublishedArticles(options?: {
   q?: string;
   category?: string;
@@ -26,7 +52,7 @@ export async function listPublishedArticles(options?: {
       return [] as Article[];
     }
 
-    const articles = (data ?? []) as Article[];
+    const articles = onlyReviewedArticles((data ?? []) as Article[]);
     const q = options?.q?.trim().toLowerCase();
     if (!q) return articles;
 
@@ -63,7 +89,9 @@ export async function getPublishedArticleBySlug(slug: string) {
       return null;
     }
 
-    return data as Article | null;
+    const article = data as Article | null;
+    if (!article || isUnfinishedPlaceholderArticle(article)) return null;
+    return article;
   } catch (error) {
     console.error("getPublishedArticleBySlug", error);
     return null;
@@ -77,7 +105,7 @@ export async function listRelatedArticles(slugs: string[]) {
     const supabase = createPublicClient();
     const { data, error } = await supabase
       .from("articles")
-      .select("id, slug, title, summary, category, published")
+      .select("id, slug, title, summary, category, published, source_label, body_markdown")
       .eq("published", true)
       .in("slug", slugs);
 
@@ -86,7 +114,7 @@ export async function listRelatedArticles(slugs: string[]) {
       return [] as Article[];
     }
 
-    return (data ?? []) as Article[];
+    return onlyReviewedArticles((data ?? []) as Article[]);
   } catch (error) {
     console.error("listRelatedArticles", error);
     return [] as Article[];

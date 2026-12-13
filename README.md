@@ -9,9 +9,9 @@ Women's health education and daily-support website. Calm, practical, non-diagnos
 - Supabase (`@supabase/ssr`)
 - zod validation
 - react-markdown + rehype-sanitize (safe Learn rendering)
-- Gemini free tier (Ask ForrHer, optional)
-- Resend (Spaces enquiry email, optional)
-- Paystack payment links (optional until live URLs are set)
+- Gemini free tier (Ask ForrHer, held as coming soon)
+- Resend (Spaces enquiry email, optional; also used as custom SMTP for auth mail)
+- Paystack payment links (held until checkout is ready)
 
 ## Setup
 
@@ -20,18 +20,7 @@ Women's health education and daily-support website. Calm, practical, non-diagnos
 ```
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-```
-
-Optional:
-
-```
-GEMINI_API_KEY=
-GEMINI_MODEL=gemini-2.0-flash
-PAYSTACK_LINK_PERIOD_PRIVATE_POUCH=
-PAYSTACK_LINK_PERIOD_EVERYDAY_ORGANIZER=
-RESEND_API_KEY=
-RESEND_FROM_EMAIL=
-SPACES_NOTIFY_EMAIL=
+NEXT_PUBLIC_SITE_URL=https://forrher.com
 ```
 
 2. In Supabase Dashboard → **SQL** → New query, run in order:
@@ -39,12 +28,18 @@ SPACES_NOTIFY_EMAIL=
 - `supabase/migrations/20260326_stage2_core.sql`
 - `supabase/migrations/20260326_spaces_enquiries.sql`
 - `supabase/migrations/20260326_orders.sql`
+- `supabase/migrations/20261213_hide_placeholder_articles.sql`
+- `supabase/migrations/20261213_shop_waitlist.sql`
 
-If a table is not run yet, related UI still degrades gracefully (success/log or empty state).
+3. Auth settings:
 
-3. Supabase Auth settings (recommended for launch testing):
-   - Authentication → Providers → Email enabled
-   - For local testing you may disable “Confirm email” temporarily
+- Authentication → URL configuration
+  - Site URL: `https://forrher.com`
+  - Redirect URLs: `https://forrher.com/auth/callback`, `https://www.forrher.com/auth/callback`, `http://localhost:3000/auth/callback`
+- Authentication → Providers → Email enabled
+- Authentication → Providers → Google enabled (needs Google OAuth client ID/secret)
+- Authentication → Emails → SMTP: custom SMTP from the ForrHer domain (for example Resend with `ForrHer <hello@forrher.com>`)
+- Paste `supabase/email-templates/confirm-signup.html` into the Confirm signup template so the link returns to ForrHer
 
 4. After you create your first account, promote an admin:
 
@@ -63,22 +58,16 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Health check: [http://localhost:3000/api/health](http://localhost:3000/api/health) should return `{"ok":true}`.
-
 ## Features
 
-- **Today**: guided situation flow with personalized Learn/Tool/Shop suggestions
-- **Ask ForrHer**: `/ask` AI-assisted search (Gemini when `GEMINI_API_KEY` is set; keyword fallback otherwise) across Today, Learn, Tools, and Shop
+- **Today**: guided situation flow; period-started begins with how you feel, then tools and a private day journal
+- **Ask ForrHer**: coming soon
 - **Tools**: JSON-driven framework with 4 launch tools
-- **Shop**: Private Pouch + Everyday Organizer; Paystack buy button when payment-link env vars are set; checkout notes in Account → Orders
-- **Spaces**: informational page + enquiry form; optional Resend notify email
-- **Learn**: searchable/filterable published articles + related links + admin editor
-- **Account**: email/password auth, saved items, orders list, deletion request
+- **Shop**: catalogue labelled coming soon, with waitlist
+- **Spaces**: informational page + enquiry form
+- **Learn**: only reviewed articles are shown; unfinished placeholders stay hidden
+- **Account**: email/password and Google sign-in, saved items, orders list, deletion request
 - **Privacy**: interim privacy notice
-
-## Paystack next step
-
-Payment links open Paystack and record `checkout_started` for signed-in users. Full paid confirmation needs a Paystack webhook that updates `orders.status` to `paid` — not wired in this pass.
 
 ## Scripts
 
@@ -89,6 +78,5 @@ Payment links open Paystack and record `checkout_started` for signed-in users. F
 
 ## Notes
 
-- Health copy in Today/Tools is interim until ForrHer-approved content is provided.
 - Never commit `.env.local` or any secret values.
 - Keep the Supabase **service role** key server-only; it is not used in the browser app.

@@ -23,7 +23,8 @@ export default function ShopPage() {
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted">
               Two starter pieces designed for privacy, readiness, and everyday
-              dignity. Checkout with M-Pesa and cards arrives with Paystack.
+              dignity. Both are coming soon — join the waitlist and we will
+              write when ordering opens.
             </p>
           </Reveal>
         </div>

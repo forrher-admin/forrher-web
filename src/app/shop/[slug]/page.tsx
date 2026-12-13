@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { startCheckoutAction } from "@/app/actions/orders";
+import { WaitlistForm } from "@/components/shop/WaitlistForm";
 import { PageShell } from "@/components/ui/PageShell";
 import { SoftPanel } from "@/components/ui/SoftPanel";
 import { getShopProduct, shopProducts } from "@/content/shop/products";
-import { resolveProductPaymentLink } from "@/lib/shop/payment-link";
 
 export const instant = false;
 
@@ -31,8 +30,6 @@ export default async function ShopProductPage({
   const { slug } = await params;
   const product = getShopProduct(slug);
   if (!product) notFound();
-
-  const paymentLink = resolveProductPaymentLink(slug, product.paymentLink);
 
   return (
     <div>
@@ -181,32 +178,15 @@ export default async function ShopProductPage({
 
           <aside className="space-y-5 lg:sticky lg:top-28">
             <SoftPanel className="bg-mocha text-on-primary">
-              <p className="font-heading text-2xl">{product.promise}</p>
-              <p className="mt-3 text-base text-cream/85">{product.priceLabel}</p>
-              {paymentLink ? (
-                <form action={startCheckoutAction} className="mt-5">
-                  <input type="hidden" name="product_slug" value={product.slug} />
-                  <button
-                    type="submit"
-                    className="forrher-press inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-gold px-5 text-base text-mocha sm:w-auto"
-                  >
-                    Buy with Paystack
-                  </button>
-                </form>
-              ) : (
-                <button
-                  type="button"
-                  disabled
-                  className="mt-5 inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-xl bg-cream/20 px-5 text-base text-on-primary"
-                >
-                  Checkout coming soon
-                </button>
-              )}
-              <p className="mt-3 text-sm text-cream/75">
-                {paymentLink
-                  ? "You will continue on Paystack for M-Pesa or card. If you are signed in, we save a checkout note in your account."
-                  : "Add Paystack payment links in env to enable checkout."}
+              <p className="text-sm font-medium tracking-[0.14em] text-gold uppercase">
+                Coming soon
               </p>
+              <p className="mt-2 font-heading text-2xl">{product.promise}</p>
+              <p className="mt-3 text-base text-cream/85">
+                This piece is not available to buy yet. Join the waitlist if you
+                would like a note when ordering opens.
+              </p>
+              <WaitlistForm productSlug={product.slug} />
             </SoftPanel>
 
             <SoftPanel>

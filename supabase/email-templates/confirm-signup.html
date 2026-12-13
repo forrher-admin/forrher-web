@@ -1,0 +1,12 @@
+<!-- Paste into Supabase → Authentication → Email Templates → Confirm signup.
+     Set the sender via custom SMTP from the ForrHer domain. -->
+<h2>Confirm your ForrHer account</h2>
+<p>Hello,</p>
+<p>Thank you for creating a ForrHer account. Please confirm your email to continue.</p>
+<p>
+  <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email&next=/account">
+    Confirm your email
+  </a>
+</p>
+<p>If you did not create this account, you can ignore this message.</p>
+<p>ForrHer</p>

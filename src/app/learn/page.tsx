@@ -107,7 +107,7 @@ export default async function LearnPage({
           <p className="text-base text-muted">
             {q || category
               ? "No articles matched that search. Try another word or clear the category."
-              : "Articles will appear here once the database is set up and content is published. If you are the site owner, run the Stage 2 SQL migration in Supabase."}
+              : "Reviewed articles will appear here soon. We only publish educational content that has been checked."}
           </p>
         </SoftPanel>
       ) : (

@@ -50,6 +50,16 @@ export default function PrivacyPage() {
               form.
             </li>
             <li>
+              <span className="font-medium text-text">Shop waitlist</span> —
+              email address and product interest if you join a waitlist while
+              checkout is not available.
+            </li>
+            <li>
+              <span className="font-medium text-text">Google sign-in</span> —
+              if you choose Google, we receive the account email and basic
+              profile details needed to create or open your ForrHer account.
+            </li>
+            <li>
               <span className="font-medium text-text">
                 Technical basics
               </span>{" "}
@@ -70,6 +80,7 @@ export default function PrivacyPage() {
             <li>To create and secure your account</li>
             <li>To show your saved items only to you</li>
             <li>To respond to Spaces partnership enquiries</li>
+            <li>To note waitlist interest until shop ordering opens</li>
             <li>To process account deletion requests</li>
             <li>To keep the website reliable and protected</li>
           </ul>

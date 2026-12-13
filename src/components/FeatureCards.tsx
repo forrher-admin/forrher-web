@@ -14,7 +14,7 @@ const features = [
   {
     href: "/shop",
     title: "Shop",
-    description: "Thoughtful products when you need them.",
+    description: "Coming soon. Join the waitlist for a note when ordering opens.",
   },
   {
     href: "/spaces",

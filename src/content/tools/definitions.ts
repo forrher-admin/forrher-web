@@ -55,12 +55,12 @@ export const toolDefinitions: ToolDefinition[] = [
     resultIntro: "Use what fits. Skip what does not. This is not medical advice.",
     learnLinks: [
       {
-        href: "/learn/packing-a-simple-period-kit",
-        label: "Packing a simple period kit",
+        href: "/learn",
+        label: "Browse Learn",
       },
       {
-        href: "/learn/understanding-your-cycle-basics",
-        label: "Understanding your cycle basics",
+        href: "/today",
+        label: "ForrHer Today",
       },
     ],
     buildResult(answers) {
@@ -158,8 +158,8 @@ export const toolDefinitions: ToolDefinition[] = [
     resultIntro: "A personal packing list based on your choices.",
     learnLinks: [
       {
-        href: "/learn/packing-a-simple-period-kit",
-        label: "Packing a simple period kit",
+        href: "/learn",
+        label: "Browse Learn",
       },
       {
         href: "/shop/period-everyday-organizer",
@@ -248,8 +248,8 @@ export const toolDefinitions: ToolDefinition[] = [
     resultIntro: "Keep what helps. Leave the rest.",
     learnLinks: [
       {
-        href: "/learn/comfort-on-heavier-days",
-        label: "Comfort on heavier days",
+        href: "/learn",
+        label: "Browse Learn",
       },
       {
         href: "/shop/period-everyday-organizer",
@@ -337,8 +337,8 @@ export const toolDefinitions: ToolDefinition[] = [
       "Edit these in your own words. Bring notes about timing and what changed.",
     learnLinks: [
       {
-        href: "/learn/understanding-your-cycle-basics",
-        label: "Understanding your cycle basics",
+        href: "/learn",
+        label: "Browse Learn",
       },
     ],
     buildResult(answers) {

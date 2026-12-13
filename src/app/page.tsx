@@ -79,7 +79,7 @@ export default function HomePage() {
               <SectionHeading
                 eyebrow="Shop"
                 title="Starter products"
-                description="Two pieces made to feel calm in the hand — and easy to explain to someone you care about."
+                description="Two pieces made to feel calm in the hand. Both are coming soon — join the waitlist from the product page."
               />
               <Link
                 href="/shop"

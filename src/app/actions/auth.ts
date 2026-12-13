@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { getAuthCallbackUrl } from "@/lib/site-url";
 import { createClient } from "@/lib/supabase/server";
 import {
   authCredentialsSchema,
@@ -29,6 +30,9 @@ export async function signUpAction(
   const { error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
+    options: {
+      emailRedirectTo: getAuthCallbackUrl("/account"),
+    },
   });
 
   if (error) {
@@ -37,8 +41,27 @@ export async function signUpAction(
 
   return {
     success:
-      "Account created. Check your email if confirmation is required, then sign in.",
+      "Account created. Check your email from ForrHer to confirm, then you will return to the site.",
   };
+}
+
+export async function signInWithGoogleAction() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: getAuthCallbackUrl("/account"),
+      queryParams: {
+        prompt: "select_account",
+      },
+    },
+  });
+
+  if (error || !data.url) {
+    redirect("/account/login?error=google");
+  }
+
+  redirect(data.url);
 }
 
 export async function signInAction(

@@ -1,31 +1,40 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ProfessionalNote } from "@/components/ProfessionalNote";
 import { SaveItemButton } from "@/components/SaveItemButton";
 import { ProgressRail } from "@/components/ui/ProgressRail";
 import { SoftPanel } from "@/components/ui/SoftPanel";
-import type { ToolDefinition, ToolStep } from "@/content/tools/types";
+import { getToolDefinition } from "@/content/tools/definitions";
+import type { ToolStep } from "@/content/tools/types";
 
 type ToolRunnerProps = {
-  tool: ToolDefinition;
+  slug: string;
   isLoggedIn: boolean;
 };
 
-export function ToolRunner({ tool, isLoggedIn }: ToolRunnerProps) {
+export function ToolRunner({ slug, isLoggedIn }: ToolRunnerProps) {
+  const tool = getToolDefinition(slug);
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string | string[]>>(
     {},
   );
 
-  const finished = stepIndex >= tool.steps.length;
-  const step = tool.steps[stepIndex] as ToolStep | undefined;
+  const finished = Boolean(tool && stepIndex >= tool.steps.length);
+  const step = tool?.steps[stepIndex] as ToolStep | undefined;
 
-  const resultLines = useMemo(() => {
-    if (!finished) return [];
-    return tool.buildResult(answers);
-  }, [answers, finished, tool]);
+  const resultLines =
+    tool && finished ? tool.buildResult(answers) : [];
+
+  if (!tool) {
+    return (
+      <p className="text-lg text-muted">
+        This tool is not available right now. Please return to Tools and try
+        another one.
+      </p>
+    );
+  }
 
   function toggleMulti(optionId: string) {
     if (!step || step.type !== "multi") return;
@@ -54,7 +63,7 @@ export function ToolRunner({ tool, isLoggedIn }: ToolRunnerProps) {
 
   function goBack() {
     if (stepIndex === 0) return;
-    const previous = tool.steps[stepIndex - 1];
+    const previous = tool?.steps[stepIndex - 1];
     if (previous) {
       setAnswers((current) => {
         const next = { ...current };

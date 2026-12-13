@@ -28,8 +28,16 @@ export async function generateMetadata({
 async function ToolContent({ slug }: { slug: string }) {
   const tool = getToolDefinition(slug);
   if (!tool) notFound();
-  const user = await getCurrentUser();
-  return <ToolRunner tool={tool} isLoggedIn={Boolean(user)} />;
+
+  let isLoggedIn = false;
+  try {
+    const user = await getCurrentUser();
+    isLoggedIn = Boolean(user);
+  } catch (error) {
+    console.error("[tools auth]", error);
+  }
+
+  return <ToolRunner slug={slug} isLoggedIn={isLoggedIn} />;
 }
 
 export default async function ToolPage({

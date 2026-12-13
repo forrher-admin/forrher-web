@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ProfessionalNote } from "@/components/ProfessionalNote";
 import { SaveItemButton } from "@/components/SaveItemButton";
+import { DayJournal } from "@/components/today/DayJournal";
 import { SituationChips } from "@/components/SituationChips";
 import { ProgressRail } from "@/components/ui/ProgressRail";
 import { SoftPanel } from "@/components/ui/SoftPanel";
@@ -58,6 +59,7 @@ export function TodayFlowClient({
 }: TodayFlowProps) {
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [pendingInfo, setPendingInfo] = useState<string | null>(null);
 
   const finished = Boolean(flow && stepIndex >= flow.steps.length);
   const suggestions = useMemo(() => {
@@ -101,10 +103,24 @@ export function TodayFlowClient({
   function chooseOption(optionId: string) {
     if (!flow || !step) return;
     setAnswers((current) => ({ ...current, [step.id]: optionId }));
+    const info = step.infoByOption?.[optionId];
+    if (info) {
+      setPendingInfo(info);
+      return;
+    }
+    setStepIndex((value) => value + 1);
+  }
+
+  function continueAfterInfo() {
+    setPendingInfo(null);
     setStepIndex((value) => value + 1);
   }
 
   function goBack() {
+    if (pendingInfo) {
+      setPendingInfo(null);
+      return;
+    }
     if (stepIndex === 0) return;
     const previous = flow?.steps[stepIndex - 1];
     if (previous) {
@@ -120,6 +136,7 @@ export function TodayFlowClient({
   function restart() {
     setAnswers({});
     setStepIndex(0);
+    setPendingInfo(null);
   }
 
   return (
@@ -140,7 +157,21 @@ export function TodayFlowClient({
         ) : null}
       </div>
 
-      {!finished && step ? (
+      {!finished && step && pendingInfo ? (
+        <SoftPanel className="bg-surface">
+          <p className="text-sm text-muted">A note for how you feel</p>
+          <p className="mt-4 text-lg text-text">{pendingInfo}</p>
+          <button
+            type="button"
+            onClick={continueAfterInfo}
+            className="forrher-press mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-mocha px-5 text-base text-on-primary hover:bg-primary-hover"
+          >
+            Continue
+          </button>
+        </SoftPanel>
+      ) : null}
+
+      {!finished && step && !pendingInfo ? (
         <SoftPanel className="bg-surface">
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm text-muted">
@@ -193,6 +224,8 @@ export function TodayFlowClient({
               />
             ))}
           </ul>
+
+          {flow.slug === "period-started" ? <DayJournal /> : null}
 
           <div className="flex flex-wrap gap-3 print:hidden">
             <button
