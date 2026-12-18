@@ -36,6 +36,17 @@ export async function signUpAction(
   });
 
   if (error) {
+    const message = error.message.toLowerCase();
+    if (
+      message.includes("confirmation email") ||
+      message.includes("sending email") ||
+      message.includes("error sending")
+    ) {
+      return {
+        error:
+          "We could not send the confirmation email yet. Please try Google sign-in for now, or try again after ForrHer email is connected.",
+      };
+    }
     return { error: error.message };
   }
 
