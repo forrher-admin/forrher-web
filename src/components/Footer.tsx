@@ -14,26 +14,24 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-border bg-cream">
+    <footer className="mt-auto bg-olive text-on-primary">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-md">
-            <Logo />
-            <p className="mt-3 text-sm font-medium tracking-[0.14em] text-gold uppercase">
-              Discreet · Dignified · Yours
-            </p>
-            <p className="mt-4 text-base text-muted">
-              Calm, practical support for everyday women&apos;s health questions.
+            <Logo tone="light" />
+            <p className="mt-5 text-base text-on-primary/85">
+              Calm, practical support for everyday women&apos;s health
+              questions.
             </p>
           </div>
 
           <nav aria-label="Footer">
-            <ul className="grid grid-cols-2 gap-x-10 gap-y-1 sm:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-x-10 gap-y-1 sm:grid-cols-4">
               {footerLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center text-base text-muted transition-colors hover:text-mocha"
+                    className="inline-flex min-h-11 items-center text-base text-on-primary/85 transition-colors hover:text-gold-light"
                   >
                     {link.label}
                   </Link>
@@ -43,16 +41,21 @@ export function Footer() {
           </nav>
         </div>
 
-        <p className="mt-10 border-t border-border pt-6 text-sm text-muted">
-          ForrHer shares general information and is not a substitute for
-          professional medical advice.{" "}
-          <Link
-            href="/privacy"
-            className="underline underline-offset-2 hover:text-mocha"
-          >
-            Privacy
-          </Link>
-        </p>
+        <div className="mt-10 flex flex-col gap-3 border-t border-on-primary/20 pt-6 text-sm text-on-primary/80 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            ForrHer shares general information and is not a substitute for
+            professional medical advice.{" "}
+            <Link
+              href="/privacy"
+              className="underline underline-offset-2 hover:text-gold-light"
+            >
+              Privacy
+            </Link>
+          </p>
+          <p className="font-heading text-base text-on-primary">
+            Make everyday easier.
+          </p>
+        </div>
       </div>
     </footer>
   );

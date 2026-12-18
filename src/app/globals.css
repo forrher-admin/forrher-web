@@ -1,22 +1,26 @@
 @import "tailwindcss";
 
-/* Design tokens — single place for rebranding (interim: product mocha/cream/gold) */
+/* Design tokens — single place for rebranding (burgundy / cream / olive / gold per founder mockup) */
 :root {
-  --background: #fbf7f2;
+  --background: #fbf6ee;
   --surface: #ffffff;
-  --cream: #f6eee6;
-  --text: #3d2420;
-  --primary: #3d2420;
-  --primary-hover: #2c1916;
-  --accent: #b8926a;
-  --gold: #b8926a;
-  --sage: #dce6dd;
-  --border: #e6d9cf;
-  --muted: #7a6a62;
-  --accent-soft: #f1e4d8;
-  --mocha: #3d2420;
-  --cream-deep: #efe3d7;
-  --on-primary: #fbf7f2;
+  --cream: #f6eee0;
+  --text: #3a1420;
+  --primary: #5a1628;
+  --primary-hover: #431020;
+  --accent: #8f6a2e;
+  --gold: #8f6a2e;
+  --gold-light: #c9a35e;
+  --sage: #e2e6d2;
+  --border: #e6dac8;
+  --muted: #6b5659;
+  --accent-soft: #f0e4cf;
+  --mocha: #5a1628;
+  --cream-deep: #eadfc9;
+  --on-primary: #fbf6ee;
+  --olive: #4a4e1e;
+  --olive-deep: #3b3f17;
+  --olive-soft: #8b9158;
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
@@ -33,6 +37,10 @@
   --color-primary-hover: var(--primary-hover);
   --color-accent: var(--accent);
   --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-olive: var(--olive);
+  --color-olive-deep: var(--olive-deep);
+  --color-olive-soft: var(--olive-soft);
   --color-sage: var(--sage);
   --color-border: var(--border);
   --color-muted: var(--muted);
