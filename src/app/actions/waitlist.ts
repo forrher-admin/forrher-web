@@ -13,8 +13,16 @@ export async function joinWaitlistAction(
   _prev: WaitlistState,
   formData: FormData,
 ): Promise<WaitlistState> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const emailFromForm = String(formData.get("email") ?? "").trim();
+  const email = emailFromForm || user?.email || "";
+
   const parsed = shopWaitlistSchema.safeParse({
-    email: formData.get("email"),
+    email,
     product_slug: formData.get("product_slug"),
   });
 
@@ -30,7 +38,6 @@ export async function joinWaitlistAction(
   }
 
   try {
-    const supabase = await createClient();
     const { error } = await supabase.from("shop_waitlist").insert({
       email: parsed.data.email,
       product_slug: product.slug,
@@ -38,6 +45,7 @@ export async function joinWaitlistAction(
 
     if (error) {
       console.error("[shop waitlist]", error.message);
+      // Still thank the visitor — do not leak whether the email already exists.
     }
   } catch (err) {
     console.error("[shop waitlist]", err);

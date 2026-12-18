@@ -5,6 +5,7 @@ import { WaitlistForm } from "@/components/shop/WaitlistForm";
 import { PageShell } from "@/components/ui/PageShell";
 import { SoftPanel } from "@/components/ui/SoftPanel";
 import { getShopProduct, shopProducts } from "@/content/shop/products";
+import { getCurrentUser } from "@/lib/auth";
 
 export const instant = false;
 
@@ -30,6 +31,14 @@ export default async function ShopProductPage({
   const { slug } = await params;
   const product = getShopProduct(slug);
   if (!product) notFound();
+
+  let accountEmail: string | null = null;
+  try {
+    const user = await getCurrentUser();
+    accountEmail = user?.email ?? null;
+  } catch (error) {
+    console.error("[shop waitlist auth]", error);
+  }
 
   return (
     <div>
@@ -186,7 +195,10 @@ export default async function ShopProductPage({
                 This piece is not available to buy yet. Join the waitlist if you
                 would like a note when ordering opens.
               </p>
-              <WaitlistForm productSlug={product.slug} />
+              <WaitlistForm
+                productSlug={product.slug}
+                accountEmail={accountEmail}
+              />
             </SoftPanel>
 
             <SoftPanel>

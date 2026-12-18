@@ -30,6 +30,7 @@ NEXT_PUBLIC_SITE_URL=https://forrher.com
 - `supabase/migrations/20260326_orders.sql`
 - `supabase/migrations/20261213_hide_placeholder_articles.sql`
 - `supabase/migrations/20261213_shop_waitlist.sql`
+- `supabase/migrations/20261218_saved_items_update.sql`
 
 3. Auth settings:
 
@@ -40,6 +41,8 @@ NEXT_PUBLIC_SITE_URL=https://forrher.com
 - Authentication → Providers → Google enabled (needs Google OAuth client ID/secret)
 - Authentication → Emails → SMTP: custom SMTP from the ForrHer domain (for example Resend with `ForrHer <hello@forrher.com>`)
 - Paste `supabase/email-templates/confirm-signup.html` into the Confirm signup template so the link returns to ForrHer
+- Google Cloud → APIs & Services → OAuth consent screen: set **App name** to `ForrHer`, add logo and `forrher.com` as an authorised domain. Google will still show the Supabase host (`….supabase.co`) on the consent screen until a custom Auth domain is set in Supabase (paid plan). That is Google/Supabase branding, not something the website can rename in code.
+- Google sign-in does **not** send a ForrHer confirmation email — Google verifies the account. A ForrHer-branded email only goes out for **email/password** sign-up, via Resend SMTP + the Confirm signup template.
 
 4. After you create your first account, promote an admin:
 
