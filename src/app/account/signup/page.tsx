@@ -4,6 +4,7 @@ import { signUpAction } from "@/app/actions/auth";
 import { AuthForm } from "@/components/auth/AuthForm";
 import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 import { getCurrentUser } from "@/lib/auth";
+import { safeNextPath } from "@/lib/site-url";
 
 export const instant = false;
 
@@ -12,9 +13,15 @@ export const metadata = {
   description: "Create a ForrHer account to save helpful items.",
 };
 
-export default async function SignupPage() {
+export default async function SignupPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const params = await searchParams;
+  const next = safeNextPath(params.next, "/account");
   const user = await getCurrentUser();
-  if (user) redirect("/account");
+  if (user) redirect(next);
 
   return (
     <section className="mx-auto max-w-md px-4 py-16 sm:px-6">
@@ -24,7 +31,7 @@ export default async function SignupPage() {
         collect what we need to support your account.
       </p>
       <div className="mt-8 space-y-4">
-        <GoogleAuthButton label="Continue with Google" />
+        <GoogleAuthButton label="Continue with Google" next={next} />
         <p className="text-center text-sm text-muted">or use email</p>
         <AuthForm
           action={signUpAction}
@@ -35,7 +42,11 @@ export default async function SignupPage() {
       <p className="mt-6 text-base text-muted">
         Already have an account?{" "}
         <Link
-          href="/account/login"
+          href={
+            next === "/account"
+              ? "/account/login"
+              : `/account/login?next=${encodeURIComponent(next)}`
+          }
           className="text-mocha underline underline-offset-4"
         >
           Sign in

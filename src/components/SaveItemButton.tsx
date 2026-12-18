@@ -20,9 +20,10 @@ export function SaveItemButton({ isLoggedIn, item }: SaveItemButtonProps) {
   const [pending, startTransition] = useTransition();
 
   if (!isLoggedIn) {
+    const loginHref = `/account/login?next=${encodeURIComponent(item.href)}`;
     return (
       <Link
-        href="/account/login"
+        href={loginHref}
         className="forrher-press inline-flex min-h-11 items-center justify-center rounded-xl bg-mocha px-4 text-base text-on-primary hover:bg-primary-hover"
       >
         Sign in to save

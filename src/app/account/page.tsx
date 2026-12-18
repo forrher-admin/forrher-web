@@ -70,8 +70,8 @@ export default async function AccountPage() {
         <h2 className="font-heading text-2xl text-text">Recent saved items</h2>
         {savedItems.length === 0 ? (
           <p className="mt-3 text-base text-muted">
-            Nothing saved yet. Save a Today result or Learn article to see it
-            here.
+            Nothing saved yet. Save a Today result, Tools checklist, or Learn
+            article to see it here.
           </p>
         ) : (
           <ul className="mt-4 space-y-3">

@@ -4,6 +4,7 @@ import { signInAction } from "@/app/actions/auth";
 import { AuthForm } from "@/components/auth/AuthForm";
 import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 import { getCurrentUser } from "@/lib/auth";
+import { safeNextPath } from "@/lib/site-url";
 
 export const instant = false;
 
@@ -15,11 +16,12 @@ export const metadata = {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; next?: string }>;
 }) {
-  const user = await getCurrentUser();
-  if (user) redirect("/account");
   const params = await searchParams;
+  const next = safeNextPath(params.next, "/account");
+  const user = await getCurrentUser();
+  if (user) redirect(next);
 
   return (
     <section className="mx-auto max-w-md px-4 py-16 sm:px-6">
@@ -40,18 +42,23 @@ export default async function LoginPage({
         </p>
       ) : null}
       <div className="mt-8 space-y-4">
-        <GoogleAuthButton label="Sign in with Google" />
+        <GoogleAuthButton label="Sign in with Google" next={next} />
         <p className="text-center text-sm text-muted">or use email</p>
         <AuthForm
           action={signInAction}
           submitLabel="Sign in"
           pendingLabel="Signing in…"
+          next={next}
         />
       </div>
       <p className="mt-6 text-base text-muted">
         New here?{" "}
         <Link
-          href="/account/signup"
+          href={
+            next === "/account"
+              ? "/account/signup"
+              : `/account/signup?next=${encodeURIComponent(next)}`
+          }
           className="text-mocha underline underline-offset-4"
         >
           Create an account

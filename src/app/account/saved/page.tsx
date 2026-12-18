@@ -47,7 +47,8 @@ export default async function SavedItemsPage() {
     <section className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
       <h1 className="font-heading text-3xl text-mocha">Saved items</h1>
       <p className="mt-3 text-base text-muted">
-        Your private list of Today results and Learn articles.
+        Your private list of Today results, Tools checklists, and Learn
+        articles.
       </p>
 
       {items.length === 0 ? (

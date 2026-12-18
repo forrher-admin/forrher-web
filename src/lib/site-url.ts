@@ -15,8 +15,15 @@ export function getSiteUrl() {
   return "http://localhost:3000";
 }
 
+/** Only allow same-site relative paths for post-auth redirects. */
+export function safeNextPath(value: string | null | undefined, fallback = "/account") {
+  if (!value || !value.startsWith("/") || value.startsWith("//")) {
+    return fallback;
+  }
+  return value;
+}
+
 export function getAuthCallbackUrl(next = "/account") {
-  const safeNext =
-    next.startsWith("/") && !next.startsWith("//") ? next : "/account";
+  const safeNext = safeNextPath(next);
   return `${getSiteUrl()}/auth/callback?next=${encodeURIComponent(safeNext)}`;
 }

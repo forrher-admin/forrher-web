@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { getAuthCallbackUrl } from "@/lib/site-url";
+import { getAuthCallbackUrl, safeNextPath } from "@/lib/site-url";
 import { createClient } from "@/lib/supabase/server";
 import {
   authCredentialsSchema,
@@ -45,12 +45,13 @@ export async function signUpAction(
   };
 }
 
-export async function signInWithGoogleAction() {
+export async function signInWithGoogleAction(formData: FormData) {
+  const next = safeNextPath(String(formData.get("next") ?? ""), "/account");
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: {
-      redirectTo: getAuthCallbackUrl("/account"),
+      redirectTo: getAuthCallbackUrl(next),
       queryParams: {
         prompt: "select_account",
       },
@@ -58,7 +59,9 @@ export async function signInWithGoogleAction() {
   });
 
   if (error || !data.url) {
-    redirect("/account/login?error=google");
+    const q = new URLSearchParams({ error: "google" });
+    if (next !== "/account") q.set("next", next);
+    redirect(`/account/login?${q.toString()}`);
   }
 
   redirect(data.url);
@@ -87,7 +90,7 @@ export async function signInAction(
     return { error: error.message };
   }
 
-  redirect("/account");
+  redirect(safeNextPath(String(formData.get("next") ?? ""), "/account"));
 }
 
 export async function signOutAction() {

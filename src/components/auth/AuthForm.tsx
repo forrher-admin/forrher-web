@@ -10,15 +10,23 @@ type AuthFormProps = {
   ) => Promise<AuthFormState>;
   submitLabel: string;
   pendingLabel: string;
+  /** Where to send the user after a successful email sign-in. */
+  next?: string;
 };
 
 const initialState: AuthFormState = {};
 
-export function AuthForm({ action, submitLabel, pendingLabel }: AuthFormProps) {
+export function AuthForm({
+  action,
+  submitLabel,
+  pendingLabel,
+  next,
+}: AuthFormProps) {
   const [state, formAction, pending] = useActionState(action, initialState);
 
   return (
     <form action={formAction} className="space-y-4 rounded-2xl border border-border bg-cream/50 p-5 sm:p-6">
+      {next ? <input type="hidden" name="next" value={next} /> : null}
       <div>
         <label htmlFor="email" className="block text-base text-text">
           Email
