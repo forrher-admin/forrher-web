@@ -63,7 +63,7 @@ export function Header({ isLoggedIn = false }: HeaderProps) {
         </p>
       </div>
       <div className="border-b border-border/70 bg-cream/90 backdrop-blur-md">
-      <div className="mx-auto flex min-h-[4.75rem] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex min-h-[5rem] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Logo className="relative z-10" />
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">

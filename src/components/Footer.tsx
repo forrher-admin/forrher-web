@@ -19,6 +19,9 @@ export function Footer() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-md">
             <Logo tone="light" />
+            <p className="mt-3 text-sm font-medium tracking-[0.18em] text-gold-light uppercase">
+              Learn · Care · Thrive
+            </p>
             <p className="mt-5 text-base text-on-primary/85">
               Calm, practical support for everyday women&apos;s health
               questions.

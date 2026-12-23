@@ -26,14 +26,6 @@ export const metadata: Metadata = {
   },
   description:
     "Calm, practical women's health education and daily support. What would make today easier?",
-  openGraph: {
-    title: "ForrHer",
-    description:
-      "Calm, practical women's health education and daily support. What would make today easier?",
-    siteName: "ForrHer",
-    type: "website",
-    locale: "en_KE",
-  },
   twitter: {
     card: "summary",
     title: "ForrHer",
@@ -41,7 +33,19 @@ export const metadata: Metadata = {
       "Calm, practical women's health education and daily support. What would make today easier?",
   },
   icons: {
-    icon: "/favicon.svg",
+    icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "64x64" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  openGraph: {
+    title: "ForrHer",
+    description:
+      "Calm, practical women's health education and daily support. What would make today easier?",
+    siteName: "ForrHer",
+    type: "website",
+    locale: "en_KE",
+    images: [{ url: "/brand/logo.png", width: 577, height: 412, alt: "ForrHer" }],
   },
 };
 

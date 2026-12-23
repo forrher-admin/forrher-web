@@ -85,7 +85,7 @@ export default function HomePage() {
                 href="/ask"
                 className="forrher-press flex min-h-14 items-center gap-3 rounded-full border border-border bg-surface py-2 pr-2 pl-5 shadow-[0_10px_30px_rgba(58,20,32,0.08)] hover:border-gold"
               >
-                <LogoMark className="h-4 w-6 shrink-0 text-gold" />
+                <LogoMark className="h-5 w-auto shrink-0" />
                 <span className="flex-1 text-base text-muted">
                   Ask ForrHer anything
                   <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 text-sm text-mocha">
